@@ -1,137 +1,1969 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kids Vocabulary World | Salman Esen</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#25324b;--purple:#7257d8;--mint:#dff8ed;--yellow:#fff1b8;--pink:#ffe0e8;--paper:#fff;--shadow:0 8px 22px #24334b12}
-*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;color:var(--ink);background:#f4f7ff}
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-aside{background:#fff;padding:22px 16px;border-right:1px solid #e9edf7;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{font:700 1.35rem Fredoka,sans-serif;line-height:1.2;margin:4px 8px 20px;color:var(--purple)}.logo small{display:block;font:600 .75rem Poppins;color:#8992a8;margin-top:6px}
-.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:4px 0;border:0;border-radius:14px;background:transparent;text-align:left;color:#4e5a72;font:600 .92rem Poppins;cursor:pointer}
-.nav button.active,.nav button:hover{background:#eeeaff;color:var(--purple)}.nav .em{font-size:1.35rem;width:28px;text-align:center}
-main{padding:28px clamp(14px,4vw,46px);max-width:1500px;width:100%;margin:auto}
-.hero{border-radius:26px;padding:28px 30px;background:linear-gradient(120deg,#dff8ed,#fff1b8 70%,#ffe0e8);display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:var(--shadow)}
-.hero h1{font:700 clamp(1.7rem,3vw,2.6rem) Fredoka;margin:0 0 8px}.hero p{margin:0;color:#647089}.robot{font-size:clamp(3rem,7vw,5rem)}
-.statrow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:white;border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);font-weight:700}.stat span{color:var(--purple)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 16px}.sectionhead h2{font:700 1.6rem Fredoka;margin:0}.search{padding:11px 14px;border:1px solid #dfe5f1;border-radius:12px;font:inherit;width:min(250px,100%)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:15px}
-.wordcard{border:0;background:#fff;border-radius:20px;padding:18px 12px;min-height:165px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
-.wordcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px #24334b18}.wordcard:active{transform:scale(.97)}
-.emoji{font-size:3.1rem;line-height:1.1}.english{font:700 1.15rem Fredoka;text-align:center}.turkish{color:#8992a8;font-size:.9rem;text-align:center}.listen{font-size:.75rem;color:var(--purple);font-weight:700}
-.notice{margin-top:18px;background:#fff;border-radius:14px;padding:12px 16px;color:#6c7890;font-size:.9rem}
-footer{text-align:center;margin:30px 0 8px;color:#9aa3b6;font-size:.8rem}
-button:focus-visible,input:focus-visible{outline:3px solid #b6a7ff;outline-offset:2px}
-@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;border-right:0;border-bottom:1px solid #e9edf7;padding:12px}.logo{margin:4px 8px 12px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;margin:0;padding:10px 12px}main{padding:18px 14px}.hero{padding:20px}.search{width:100%}.sectionhead{align-items:stretch;flex-direction:column}}
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Akıllı Kelime Stüdyosu | Kelime Kartları & Test</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #e0e7ff;
+            --secondary: #0284c7;
+            --secondary-light: #e0f2fe;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --radius: 16px;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+        }
 
-/* DUOLINGO-INSPIRED GAMIFIED DESIGN */
-:root{--ink:#3c3c3c;--purple:#58cc02;--mint:#e5f8d7;--yellow:#ffc800;--pink:#ffb8c6;--paper:#fff;--shadow:0 3px 0 #e5e5e5}
-body{background:#f7f7f7;color:#3c3c3c;font-family:'Poppins',sans-serif}
-.app{grid-template-columns:245px minmax(0,1fr);max-width:1600px;margin:0 auto;background:#fff;min-height:100vh}
-aside{background:#fff;border-right:2px solid #e5e5e5;padding:24px 14px}
-.logo{color:#58a700;font-size:1.38rem;margin:5px 8px 24px}
-.logo small{color:#afafaf;letter-spacing:1px}
-.nav button{border:2px solid transparent;border-radius:16px;color:#777;font-weight:700;padding:12px}
-.nav button.active{background:#e5f8d7;border-color:#58cc02;color:#58a700}
-.nav button:hover{background:#f1fbe9;color:#58a700}
-main{padding:26px clamp(16px,4vw,54px);max-width:1100px}
-.hero{background:#e5f8d7;border:2px solid #c5e9aa;border-radius:24px;box-shadow:0 4px 0 #c5e9aa;padding:25px 28px}
-.hero h1{color:#3c3c3c;font-size:clamp(1.65rem,3vw,2.35rem)}
-.hero p{color:#777;font-weight:600}
-.robot{filter:drop-shadow(0 3px 0 #c5e9aa)}
-.statrow{margin:16px 0 22px;gap:10px}
-.stat{border:2px solid #e5e5e5;border-radius:16px;box-shadow:0 3px 0 #e5e5e5;color:#777;padding:10px 15px}
-.stat span{color:#58a700}
-.sectionhead{margin:24px 0 16px}
-.sectionhead h2{font-size:1.7rem;color:#3c3c3c}
-.search{border:2px solid #e5e5e5;border-radius:14px}
-#practiceBtn{background:#58cc02!important;box-shadow:0 4px 0 #46a302;color:white!important;font-weight:800!important;border-radius:14px!important}
-#practiceBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #46a302}
-.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.wordcard{border:2px solid #e5e5e5;border-radius:18px;box-shadow:0 4px 0 #e5e5e5;min-height:170px}
-.wordcard:hover{border-color:#b8e994;transform:translateY(-2px);box-shadow:0 5px 0 #d4edbf}
-.english{font-size:1.2rem}
-.listen{color:#58a700}
-#practiceArea{border:2px solid #e5e5e5!important;border-radius:22px!important;box-shadow:0 4px 0 #e5e5e5!important}
-.quizAnswer{border:2px solid #e5e5e5!important;border-bottom-width:4px!important;border-radius:16px!important;font-weight:800!important;min-height:60px}
-.quizAnswer:hover:not(:disabled){background:#f1fbe9!important;border-color:#b8e994!important}
-#nextQuestion,#againBtn{background:#58cc02!important;box-shadow:0 4px 0 #46a302!important;border-radius:14px!important;font-weight:800!important}
-.notice{border:2px solid #e5e5e5;border-radius:16px;box-shadow:0 3px 0 #e5e5e5;color:#777}
-footer{font-weight:600}
-@media(max-width:760px){.app{grid-template-columns:1fr}aside{padding:12px;border-bottom:2px solid #e5e5e5}.nav button{border:2px solid #e5e5e5}.nav button.active{border-color:#58cc02}.hero{padding:20px}.stat{flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
 
-.mission{display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 16px;border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:22px;background:#fff;color:#3c3c3c;cursor:pointer;transition:transform .15s,background .15s;font-family:Poppins}
-.mission b{font:700 1.25rem Fredoka}.mission small{color:#858585;font-size:.85rem}.missionTag{background:#e5f8d7;color:#58a700;padding:7px 12px;border-radius:99px;font-size:.78rem;font-weight:800}
-.mission:hover{transform:translateY(-4px);border-color:#a5e86e;background:#f8fff3}.mission:active{transform:scale(.97)}
-@keyframes happyBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-#practiceArea>div:first-child>div{animation:happyBounce 1.7s infinite}
-</style></head>
-<body><div class="app">
-<aside><div class="logo">🤖 Kids Vocabulary World<small>ENGLISH • PLAY • LEARN</small></div><nav class="nav" id="nav"></nav></aside>
-<main><section class="hero"><div><h1 id="heroTitle">Welcome to Vocabulary World! 🌈</h1><p id="heroDesc">Choose a topic, tap a card, and listen to English words.</p></div><div class="robot">🤖</div></section>
-<div class="statrow"><div class="stat">🔥 Streak: <span id="streakValue">1 day</span></div><div class="stat">💎 XP: <span id="xpValue">0</span></div><div class="stat">❤️ Lives: <span>5</span></div><div class="stat">📚 Words: <span id="wordCount">0</span></div></div>
-<div class="sectionhead"><h2 id="sectionTitle">🔤 Alphabet</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="search" id="search" placeholder="Search words..." aria-label="Search words"><button id="practiceBtn" type="button" style="border:0;border-radius:12px;padding:11px 16px;background:#7257d8;color:white;font:700 .95rem Poppins;cursor:pointer">🧩 Practice</button></div></div>
-<div class="grid" id="cards"></div><section id="practiceArea" style="display:none;margin-top:18px;background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow)"></section><div class="notice">💡 Tip: Click or tap any card to hear its English pronunciation. Browser voice availability may vary by device.</div>
-<footer>Made with 💖 by Salman Esen | English Learning World</footer></main></div>
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+            color: #ffffff;
+            padding: 24px 16px 32px;
+            text-align: center;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.25);
+        }
+
+        header h1 {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            color: #c7d2fe;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .nav-wrapper {
+            margin: -20px auto 20px;
+            max-width: 680px;
+            background: var(--surface);
+            padding: 6px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 12px 8px;
+            border-radius: 12px;
+            font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .badge-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 7px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+        }
+
+        .tab-btn:not(.active) .badge-count {
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        /* İlerleme Paneli */
+        .progress-dashboard {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .progress-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .progress-stats-inline {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .stat-pill {
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+
+        .stat-mastered {
+            background: var(--success-bg);
+            color: #065f46;
+        }
+
+        .stat-learning {
+            background: var(--warning-bg);
+            color: #92400e;
+        }
+
+        .stat-accuracy {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: var(--bg);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 99px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+        }
+
+        .word-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .word-card.is-mastered {
+            border-color: #6ee7b7;
+            background: linear-gradient(to bottom right, #ffffff, #f0fdf4);
+        }
+
+        @media (hover: hover) {
+            .word-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+            }
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .word-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .word-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .word-pos {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.15s;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .icon-btn.mastered-active {
+            background: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+        }
+
+        .icon-btn.del:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .card-progress-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: var(--text-muted);
+        }
+
+        .card-progress-line.mastered {
+            background: var(--success-bg);
+            color: #065f46;
+        }
+
+        .card-progress-line.learning {
+            background: var(--warning-bg);
+            color: #92400e;
+        }
+
+        .word-meaning {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--secondary);
+            background: var(--secondary-light);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .meta-row {
+            margin-bottom: 10px;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .chip {
+            font-size: 0.82rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .chip-syn {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #dbeafe;
+        }
+
+        .chip-ant {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fee2e2;
+        }
+
+        .example-box {
+            margin-top: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+        }
+
+        .example-en {
+            font-size: 0.92rem;
+            font-style: italic;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .example-tr {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* Test Merkezi */
+        .day-panel { width: 100%; max-width: 680px; margin: 0 auto 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+        .day-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+        .day-select { min-width: 150px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text-main); font-weight: 700; font-size: .95rem; }
+        .day-progress-track { height: 9px; overflow: hidden; border-radius: 99px; background: var(--bg); }
+        .day-progress-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width .25s ease; }
+        .day-progress-caption { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+        .day-complete { text-align: center; padding: 18px 8px; }
+        .day-complete h3 { font-size: 1.35rem; margin-bottom: 8px; }
+        .day-complete p { color: var(--text-muted); margin-bottom: 16px; }
+        .day-restart { border: 0; border-radius: 11px; padding: 12px 18px; background: var(--primary); color: white; font-weight: 800; cursor: pointer; }
+        .test-options-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .test-modes {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            background: var(--surface);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .smart-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            padding: 8px 14px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .smart-toggle input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .quiz-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: clamp(20px, 4vw, 32px);
+            max-width: 680px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .score-pill {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 12px;
+            border-radius: 99px;
+        }
+
+        .quiz-prompt {
+            font-size: clamp(1.1rem, 3.2vw, 1.38rem);
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .quiz-prompt span {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .blank-slot {
+            display: inline-block;
+            min-width: 110px;
+            padding: 0 10px;
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 800;
+            background: var(--primary-light);
+            border-radius: 6px;
+        }
+
+        .sentence-hint {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 15px 18px;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .match-grid {
+                gap: 8px;
+            }
+            .match-item {
+                padding: 12px 8px !important;
+                font-size: 0.86rem !important;
+            }
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-item {
+            padding: 14px 12px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .match-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .match-item.matched {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #065f46;
+            opacity: 0.65;
+            cursor: default;
+        }
+
+        .match-item.error {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #991b1b;
+        }
+
+        /* Form & Yedekleme Alanı */
+        .form-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: clamp(20px, 4vw, 30px);
+            max-width: 600px;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .backup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .backup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-backup {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-export {
+            background: var(--secondary-light);
+            color: var(--secondary);
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-export:hover {
+            background: var(--secondary);
+            color: #ffffff;
+        }
+
+        .btn-import {
+            background: var(--success-bg);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .btn-import:hover {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Akıllı Kelime Stüdyosu</h1>
+    <p>Local İlerleme Takibi • Kelime Kartları • Çok Modlu Test</p>
+</header>
+
+<div class="container">
+    <nav class="nav-wrapper">
+        <button class="tab-btn active" onclick="switchTab('cards', this)">
+            📖 Kartlar <span class="badge-count" id="wordCount">0</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('test', this)">
+            🎯 Test Yap
+        </button>
+        <button class="tab-btn" onclick="switchTab('add', this)">
+            ➕ Ekle / Yedekle
+        </button>
+    </nav>
+
+    <!-- LOCAL İLERLEME DURUM PANELİ -->
+    <div class="progress-dashboard">
+        <div class="progress-header">
+            <span class="progress-title">📈 Öğrenme İlerlemesi (<span id="progressPercent">0</span>%)</span>
+            <div class="progress-stats-inline">
+                <span class="stat-pill stat-mastered">✅ Öğrenildi: <span id="statMastered">0</span>/<span id="statTotal">0</span></span>
+                <span class="stat-pill stat-learning">⏳ Çalışılıyor: <span id="statLearning">0</span></span>
+                <span class="stat-pill stat-accuracy">🎯 Test Başarısı: <span id="statAccuracy">0</span>%</span>
+            </div>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+    </div>
+
+    <!-- KELİME KARTLARI BÖLÜMÜ -->
+    <section id="cards" class="section active">
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Kelime, Türkçe anlam veya eş anlamlı ara..." oninput="renderCards()">
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="setCardFilter('all', this)">Tümü</button>
+                <button class="filter-btn" onclick="setCardFilter('learning', this)">⏳ Çalışılacaklar</button>
+                <button class="filter-btn" onclick="setCardFilter('mastered', this)">✅ Öğrenilenler</button>
+            </div>
+        </div>
+        <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <!-- TEST MERKEZİ BÖLÜMÜ -->
+    <section id="test" class="section">
+        <div class="day-panel">
+            <div class="day-panel-top">
+                <strong>📅 Günlük Çalışma Programı</strong>
+                <select id="daySelect" class="day-select" aria-label="Çalışma günü" onchange="changeStudyDay(this.value)"></select>
+            </div>
+            <div class="day-progress-track"><div class="day-progress-fill" id="dayProgressFill"></div></div>
+            <div class="day-progress-caption">
+                <span id="dayProgressLabel">1. Gün • 0 / 20 soru</span>
+                <span id="dayProgressPercent">0%</span>
+            </div>
+        </div>
+        <div class="test-options-bar">
+            <div class="test-modes">
+                <button class="mode-btn active" onclick="setTestMode('meaning', this)">Anlam Tahmini</button>
+                <button class="mode-btn" onclick="setTestMode('synonym', this)">Eş Anlamlılar</button>
+                <button class="mode-btn" onclick="setTestMode('cloze', this)">Boşluk Doldurma</button>
+                <button class="mode-btn" onclick="setTestMode('match', this)">Eşleştirme</button>
+            </div>
+            <label class="smart-toggle">
+                <input type="checkbox" id="prioritizeUnlearned" checked onchange="startTest()">
+                <span>🧠 Henüz öğrenilmemiş kelimelere öncelik ver</span>
+            </label>
+        </div>
+        <div class="quiz-card" id="quizArea"></div>
+    </section>
+
+    <!-- YENİ KELİME EKLEME & YEDEKLEME BÖLÜMÜ -->
+    <section id="add" class="section">
+        <div class="form-card">
+            <h2 style="margin-bottom: 18px; font-size: 1.3rem;">Yeni Kelime Ekle</h2>
+            <form id="addWordForm">
+                <div class="form-group">
+                    <label>İngilizce Kelime / Kalıp *</label>
+                    <input type="text" id="inWord" required placeholder="Örn: stem from">
+                </div>
+                <div class="form-group">
+                    <label>Kelime Türü</label>
+                    <select id="inPos">
+                        <option value="İsim (Noun)">İsim (Noun)</option>
+                        <option value="Fiil (Verb)">Fiil (Verb)</option>
+                        <option value="Sıfat (Adjective)">Sıfat (Adjective)</option>
+                        <option value="Zarf (Adverb)">Zarf (Adverb)</option>
+                        <option value="Öbek Fiil (Phrasal Verb)">Öbek Fiil (Phrasal Verb)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Türkçe Anlamı *</label>
+                    <input type="text" id="inMeaning" required placeholder="Örn: kaynaklanmak, -den ileri gelmek">
+                </div>
+                <div class="form-group">
+                    <label>Eş Anlamlıları (Virgülle ayırın)</label>
+                    <input type="text" id="inSynonyms" placeholder="Örn: originate from, arise from">
+                </div>
+                <div class="form-group">
+                    <label>Zıt Anlamlıları (Virgülle ayırın)</label>
+                    <input type="text" id="inAntonyms" placeholder="Örn: lead to, cause">
+                </div>
+                <div class="form-group">
+                    <label>İngilizce Örnek Cümle (Boşluk doldurma testinde kullanılır)</label>
+                    <input type="text" id="inExampleEn" placeholder="Örn: Many problems stem from stress.">
+                </div>
+                <div class="form-group">
+                    <label>Örnek Cümle Türkçe Çevirisi</label>
+                    <input type="text" id="inExampleTr" placeholder="Örn: Birçok sorun stresten kaynaklanır.">
+                </div>
+                <button type="submit" class="btn-submit">Listeye Kaydet</button>
+            </form>
+        </div>
+
+        <div class="form-card">
+            <h2 style="margin-bottom: 8px; font-size: 1.2rem;">💾 Veri Yedekleme ve İlerleme Yönetimi</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+                Kelimeleriniz ve testlerdeki öğrenme ilerlemeniz cihazınızın tarayıcı hafızasına otomatik kaydedilir. Dilerseniz tam yedek alabilir veya başka cihaza aktarabilirsiniz.
+            </p>
+            <div class="backup-grid">
+                <button type="button" class="btn-backup btn-export" onclick="exportWords()">
+                    📤 Tam Yedek İndir (Kelime + İlerleme)
+                </button>
+                <button type="button" class="btn-backup btn-import" onclick="document.getElementById('importFile').click()">
+                    📥 Yedek Dosyası Yükle
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importWords(event)">
+            </div>
+            <button type="button" class="btn-secondary" onclick="resetProgressOnly()">🔄 Sadece İlerleme Puanlarını Sıfırla</button>
+            <button type="button" class="btn-secondary" onclick="resetToDefault()">🗑️ Varsayılan 11 Kelimeye Sıfırla</button>
+        </div>
+    </section>
+</div>
+
 <script>
-const data={"fruits": [{"en": "Apple", "tr": "Elma", "emoji": "🍎", "number": null}, {"en": "Banana", "tr": "Muz", "emoji": "🍌", "number": null}, {"en": "Orange", "tr": "Portakal", "emoji": "🍊", "number": null}, {"en": "Strawberry", "tr": "Çilek", "emoji": "🍓", "number": null}, {"en": "Pineapple", "tr": "Ananas", "emoji": "🍍", "number": null}, {"en": "Watermelon", "tr": "Karpuz", "emoji": "🍉", "number": null}, {"en": "Grapes", "tr": "Üzüm", "emoji": "🍇", "number": null}, {"en": "Cherry", "tr": "Kiraz", "emoji": "🍒", "number": null}, {"en": "Lemon", "tr": "Limon", "emoji": "🍋", "number": null}, {"en": "Pear", "tr": "Armut", "emoji": "🍐", "number": null}, {"en": "Peach", "tr": "Şeftali", "emoji": "🍑", "number": null}, {"en": "Mango", "tr": "Mango", "emoji": "🥭", "number": null}, {"en": "Kiwi", "tr": "Kivi", "emoji": "🥝", "number": null}, {"en": "Melon", "tr": "Kavun", "emoji": "🍈", "number": null}, {"en": "Blueberry", "tr": "Yaban mersini", "emoji": "🫐", "number": null}, {"en": "Coconut", "tr": "Hindistan Cevizi", "emoji": "🥥", "number": null}], "weather": [{"en": "Sunny", "tr": "Güneşli", "emoji": "☀️", "number": null}, {"en": "Cloudy", "tr": "Bulutlu", "emoji": "☁️", "number": null}, {"en": "Rainy", "tr": "Yağmurlu", "emoji": "🌧️", "number": null}, {"en": "Snowy", "tr": "Karlı", "emoji": "❄️", "number": null}, {"en": "Windy", "tr": "Rüzgârlı", "emoji": "💨", "number": null}, {"en": "Stormy", "tr": "Fırtınalı", "emoji": "⛈️", "number": null}, {"en": "Foggy", "tr": "Sisli", "emoji": "🌫️", "number": null}, {"en": "Hot", "tr": "Sıcak", "emoji": "🥵", "number": null}, {"en": "Cold", "tr": "Soğuk", "emoji": "🥶", "number": null}, {"en": "Rainbow", "tr": "Gökkuşağı", "emoji": "🌈", "number": null}], "clothes": [{"en": "T-shirt", "tr": "Tişört", "emoji": "👕", "number": null}, {"en": "Dress", "tr": "Elbise", "emoji": "👗", "number": null}, {"en": "Shoes", "tr": "Ayakkabı", "emoji": "👟", "number": null}, {"en": "Hat", "tr": "Şapka", "emoji": "🎩", "number": null}, {"en": "Jacket", "tr": "Ceket", "emoji": "🧥", "number": null}, {"en": "Jeans", "tr": "Kot pantolon", "emoji": "👖", "number": null}, {"en": "Socks", "tr": "Çorap", "emoji": "🧦", "number": null}, {"en": "Gloves", "tr": "Eldiven", "emoji": "🧤", "number": null}, {"en": "Scarf", "tr": "Atkı", "emoji": "🧣", "number": null}], "home": [{"en": "Bed", "tr": "Yatak", "emoji": "🛏️", "number": null}, {"en": "Chair", "tr": "Sandalye", "emoji": "🪑", "number": null}, {"en": "Lamp", "tr": "Lamba", "emoji": "💡", "number": null}, {"en": "Sofa", "tr": "Kanepe", "emoji": "🛋️", "number": null}, {"en": "Door", "tr": "Kapı", "emoji": "🚪", "number": null}, {"en": "Window", "tr": "Pencere", "emoji": "🪟", "number": null}, {"en": "TV", "tr": "Televizyon", "emoji": "📺", "number": null}, {"en": "Clock", "tr": "Saat", "emoji": "⏰", "number": null}, {"en": "Mirror", "tr": "Ayna", "emoji": "🪞", "number": null}, {"en": "Cup", "tr": "Fincan", "emoji": "☕", "number": null}, {"en": "bowl", "tr": "kase", "emoji": "🥣", "number": null}, {"en": "Spoon", "tr": "Kaşık", "emoji": "🥄", "number": null}, {"en": "Fork and Knife", "tr": "Çatal ve Bıçak ", "emoji": "🍴", "number": null}], "transport": [{"en": "Car", "tr": "Araba", "emoji": "🚗", "number": null}, {"en": "Bus", "tr": "Otobüs", "emoji": "🚌", "number": null}, {"en": "Bicycle", "tr": "Bisiklet", "emoji": "🚲", "number": null}, {"en": "Motorcycle", "tr": "Motosiklet", "emoji": "🏍️", "number": null}, {"en": "Airplane", "tr": "Uçak", "emoji": "✈️", "number": null}, {"en": "Helicopter", "tr": "Helikopter", "emoji": "🚁", "number": null}, {"en": "Boat", "tr": "Tekne", "emoji": "🛥️", "number": null}, {"en": "Ship", "tr": "Gemi", "emoji": "🚢", "number": null}, {"en": "Train", "tr": "Tren", "emoji": "🚆", "number": null}, {"en": "Subway", "tr": "Metro", "emoji": "🚇", "number": null}, {"en": "Tram", "tr": "Tramvay", "emoji": "🚋", "number": null}, {"en": "Truck", "tr": "Kamyon", "emoji": "🚚", "number": null}, {"en": "Taxi", "tr": "Taksi", "emoji": "🚕", "number": null}, {"en": "Van", "tr": "Minibüs", "emoji": "🚐", "number": null}, {"en": "Rocket", "tr": "Roket", "emoji": "🚀", "number": null}], "colours": [{"en": "Red", "tr": "Kırmızı", "emoji": "🔴", "number": null}, {"en": "Blue", "tr": "Mavi", "emoji": "🔵", "number": null}, {"en": "Green", "tr": "Yeşil", "emoji": "🟢", "number": null}, {"en": "Yellow", "tr": "Sarı", "emoji": "🟡", "number": null}, {"en": "Orange", "tr": "Turuncu", "emoji": "🟠", "number": null}, {"en": "Purple", "tr": "Mor", "emoji": "🟣", "number": null}, {"en": "Pink", "tr": "Pembe", "emoji": "💗", "number": null}, {"en": "Black", "tr": "Siyah", "emoji": "⚫", "number": null}, {"en": "White", "tr": "Beyaz", "emoji": "<span style=\"display:inline-block;width:72px;height:72px;border-radius:50%;background:#ffffff;border:1px solid #ccc;\"></span>", "number": null}, {"en": "Brown", "tr": "Kahverengi", "emoji": "🤎", "number": null}, {"en": "Grey", "tr": "Gri", "emoji": "🩶", "number": null}], "animals": [{"en": "Cat", "tr": "Kedi", "emoji": "🐱", "number": null}, {"en": "Dog", "tr": "Köpek", "emoji": "🐶", "number": null}, {"en": "Lion", "tr": "Aslan", "emoji": "🦁", "number": null}, {"en": "Elephant", "tr": "Fil", "emoji": "🐘", "number": null}, {"en": "Monkey", "tr": "Maymun", "emoji": "🐵", "number": null}, {"en": "Rabbit", "tr": "Tavşan", "emoji": "🐰", "number": null}, {"en": "Tiger", "tr": "Kaplan", "emoji": "🐯", "number": null}, {"en": "Bear", "tr": "Ayı", "emoji": "🐻", "number": null}, {"en": "Fox", "tr": "Tilki", "emoji": "🦊", "number": null}, {"en": "Penguin", "tr": "Penguen", "emoji": "🐧", "number": null}, {"en": "Dolphin", "tr": "Yunus", "emoji": "🐬", "number": null}, {"en": "Frog", "tr": "Kurbağa", "emoji": "🐸", "number": null}, {"en": "Cow", "tr": "İnek", "emoji": "🐮", "number": null}, {"en": "Chicken", "tr": "Tavuk", "emoji": "🐔", "number": null}, {"en": "Sheep", "tr": "Koyun", "emoji": "🐑", "number": null}, {"en": "Pig", "tr": "Domuz", "emoji": "🐷", "number": null}], "body": [{"en": "Head", "tr": "Baş", "emoji": "🙂", "number": null}, {"en": "Eye", "tr": "Göz", "emoji": "👁️", "number": null}, {"en": "Ear", "tr": "Kulak", "emoji": "👂", "number": null}, {"en": "Nose", "tr": "Burun", "emoji": "👃", "number": null}, {"en": "Mouth", "tr": "Ağız", "emoji": "👄", "number": null}, {"en": "Hand", "tr": "El", "emoji": "✋", "number": null}, {"en": "Arm", "tr": "Kol", "emoji": "💪", "number": null}, {"en": "Leg", "tr": "Bacak", "emoji": "🦵", "number": null}, {"en": "Foot", "tr": "Ayak", "emoji": "🦶", "number": null}, {"en": "Hair", "tr": "Saç", "emoji": "💇", "number": null}, {"en": "Tooth", "tr": "Diş", "emoji": "🦷", "number": null}, {"en": "Tongue", "tr": "Dil", "emoji": "👅", "number": null}, {"en": "Finger", "tr": "Parmak", "emoji": "☝️", "number": null}], "numbers": [{"en": "One", "tr": "Bir", "emoji": "🔢", "number": 1}, {"en": "Two", "tr": "İki", "emoji": "🔢", "number": 2}, {"en": "Three", "tr": "Üç", "emoji": "🔢", "number": 3}, {"en": "Four", "tr": "Dört", "emoji": "🔢", "number": 4}, {"en": "Five", "tr": "Beş", "emoji": "🔢", "number": 5}, {"en": "Six", "tr": "Altı", "emoji": "🔢", "number": 6}, {"en": "Seven", "tr": "Yedi", "emoji": "🔢", "number": 7}, {"en": "Eight", "tr": "Sekiz", "emoji": "🔢", "number": 8}, {"en": "Nine", "tr": "Dokuz", "emoji": "🔢", "number": 9}, {"en": "Ten", "tr": "On", "emoji": "🔢", "number": 10}, {"en": "Eleven", "tr": "On bir", "emoji": "🔢", "number": 11}, {"en": "Twelve", "tr": "On iki", "emoji": "🔢", "number": 12}, {"en": "Thirteen", "tr": "On üç", "emoji": "🔢", "number": 13}, {"en": "Fourteen", "tr": "On dört", "emoji": "🔢", "number": 14}, {"en": "Fifteen", "tr": "On beş", "emoji": "🔢", "number": 15}, {"en": "Sixteen", "tr": "On altı", "emoji": "🔢", "number": 16}, {"en": "Seventeen", "tr": "On yedi", "emoji": "🔢", "number": 17}, {"en": "Eighteen", "tr": "On sekiz", "emoji": "🔢", "number": 18}, {"en": "Nineteen", "tr": "On dokuz", "emoji": "🔢", "number": 19}, {"en": "Twenty", "tr": "Yirmi", "emoji": "🔢", "number": 20}], "alphabet": [{"en": "A", "tr": "Apple", "emoji": "🍎", "word": "Apple"}, {"en": "B", "tr": "Ball", "emoji": "⚽", "word": "Ball"}, {"en": "C", "tr": "Cat", "emoji": "🐱", "word": "Cat"}, {"en": "D", "tr": "Dog", "emoji": "🐶", "word": "Dog"}, {"en": "E", "tr": "Elephant", "emoji": "🐘", "word": "Elephant"}, {"en": "F", "tr": "Fish", "emoji": "🐟", "word": "Fish"}, {"en": "G", "tr": "Grapes", "emoji": "🍇", "word": "Grapes"}, {"en": "H", "tr": "House", "emoji": "🏠", "word": "House"}, {"en": "I", "tr": "Ice Cream", "emoji": "🍦", "word": "Ice Cream"}, {"en": "J", "tr": "Juice", "emoji": "🧃", "word": "Juice"}, {"en": "K", "tr": "Kite", "emoji": "🪁", "word": "Kite"}, {"en": "L", "tr": "Lion", "emoji": "🦁", "word": "Lion"}, {"en": "M", "tr": "Monkey", "emoji": "🐒", "word": "Monkey"}, {"en": "N", "tr": "Nest", "emoji": "🪺", "word": "Nest"}, {"en": "O", "tr": "Orange", "emoji": "🍊", "word": "Orange"}, {"en": "P", "tr": "Pineapple", "emoji": "🍍", "word": "Pineapple"}, {"en": "Q", "tr": "Queen", "emoji": "👸", "word": "Queen"}, {"en": "R", "tr": "Rainbow", "emoji": "🌈", "word": "Rainbow"}, {"en": "S", "tr": "Sun", "emoji": "☀️", "word": "Sun"}, {"en": "T", "tr": "Tiger", "emoji": "🐯", "word": "Tiger"}, {"en": "U", "tr": "Umbrella", "emoji": "☂️", "word": "Umbrella"}, {"en": "V", "tr": "Violin", "emoji": "🎻", "word": "Violin"}, {"en": "W", "tr": "Watermelon", "emoji": "🍉", "word": "Watermelon"}, {"en": "X", "tr": "Xylophone", "emoji": "🎼", "word": "Xylophone"}, {"en": "Y", "tr": "Yacht", "emoji": "🛥️", "word": "Yacht"}, {"en": "Z", "tr": "Zebra", "emoji": "🦓", "word": "Zebra"}], "jobs": [{"en": "Teacher", "tr": "Öğretmen", "emoji": "👩‍🏫"}, {"en": "Doctor", "tr": "Doktor", "emoji": "👨‍⚕️"}, {"en": "Police Officer", "tr": "Polis memuru", "emoji": "👮‍♀️"}, {"en": "Firefighter", "tr": "İtfaiyeci", "emoji": "👩‍🚒"}, {"en": "Chef", "tr": "Aşçı", "emoji": "👨‍🍳"}, {"en": "Farmer", "tr": "Çiftçi", "emoji": "👩‍🌾"}, {"en": "Nurse", "tr": "Hemşire", "emoji": "👩‍⚕️"}, {"en": "Pilot", "tr": "Pilot", "emoji": "👨‍✈️"}, {"en": "Driver", "tr": "Şoför", "emoji": "🧑‍🔧"}, {"en": "Singer", "tr": "Şarkıcı", "emoji": "🎤"}], "shapes": [{"en": "Circle", "tr": "Daire", "emoji": "⚪"}, {"en": "Square", "tr": "Kare", "emoji": "🟥"}, {"en": "Triangle", "tr": "Üçgen", "emoji": "🔺"}, {"en": "Rectangle", "tr": "Dikdörtgen", "emoji": "🟦"}, {"en": "Oval", "tr": "Oval", "emoji": "🥚"}, {"en": "Star", "tr": "Yıldız", "emoji": "⭐"}, {"en": "Heart", "tr": "Kalp", "emoji": "❤️"}, {"en": "Diamond", "tr": "Elmas", "emoji": "💎"}, {"en": "Pentagon", "tr": "Beşgen", "emoji": "🔷"}, {"en": "Hexagon", "tr": "Altıgen", "emoji": "⬡"}]};
-const categories=[["alphabet", "🔤", "Alphabet"], ["jobs", "👔", "Jobs"], ["shapes", "🔷", "Shapes"], ["fruits", "🍎", "Fruits"], ["weather", "🌦️", "Weather"], ["clothes", "👕", "Clothes"], ["home", "🏠", "Home"], ["transport", "🚗", "Transport"], ["colours", "🌈", "Colours"], ["animals", "🐾", "Animals"], ["body", "🩵", "Body Parts"], ["numbers", "🔢", "Numbers"]];
-let selected='alphabet';let practiceMode=false;let quizItems=[];let quizIndex=0;let quizScore=0;let totalXP=Number(localStorage.getItem('kidsWorldXP')||0);let gameMode='mix';
-const nav=document.getElementById('nav'),cards=document.getElementById('cards'),search=document.getElementById('search'),practiceArea=document.getElementById('practiceArea'),practiceBtn=document.getElementById('practiceBtn');
-function drawNav(){nav.innerHTML='';categories.forEach(([id,emoji,name])=>{let b=document.createElement('button');b.className=id===selected?'active':'';b.innerHTML=`<span class="em">${emoji}</span>${name}`;b.onclick=()=>{selected=id;search.value='';practiceMode=false;render();};nav.appendChild(b)})}
-function render(){drawNav();let category=categories.find(c=>c[0]===selected);document.getElementById('heroTitle').textContent=category[1]+' '+category[2]+' World!';document.getElementById('sectionTitle').textContent=category[1]+' '+category[2];let list=data[selected]||[];let q=search.value.trim().toLowerCase();list=list.filter(item=>(item.en+' '+item.tr+' '+(item.word||'')).toLowerCase().includes(q));document.getElementById('wordCount').textContent=(data[selected]||[]).length;cards.innerHTML='';cards.style.display=practiceMode?'none':'grid';practiceArea.style.display=practiceMode?'block':'none';practiceBtn.textContent=practiceMode?'📚 Learn Words':'🧩 Practice';if(practiceMode){drawQuiz();return;}list.forEach(item=>{let b=document.createElement('button');b.className='wordcard';b.type='button';let en=item.en,meaning=item.tr,emoji=item.emoji||'⭐';if(selected==='alphabet'){en=item.en+' — '+item.word;meaning='Letter '+item.en;}if(selected==='numbers'){emoji=`<span style="display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;background:#2589f5;color:#fff;border-radius:14px;font-size:34px;font-weight:800;box-shadow:0 4px 0 #1768c4;">${item.number}</span>`;en=item.en;}b.innerHTML=`<span class="emoji">${emoji}</span><span class="english">${en}</span><span class="turkish">${meaning}</span><span class="listen">🔊 TAP TO LISTEN</span>`;b.onclick=()=>speak(selected==='alphabet'?item.en+' '+item.word:item.en);cards.appendChild(b)});if(!list.length)cards.innerHTML='<div class="notice">No words found. Try another search.</div>';}
-function speak(text){if(!('speechSynthesis'in window)){alert('Speech synthesis is not available in this browser.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;u.pitch=1.12;speechSynthesis.speak(u);}
-function shuffle(arr){return arr.slice().sort(()=>Math.random()-.5);}
-function startQuiz(){
- practiceMode=true;drawNav();let category=categories.find(c=>c[0]===selected);
- document.getElementById('heroTitle').textContent='🎮 '+category[2]+' Adventure!';
- document.getElementById('sectionTitle').textContent='Choose Your Mini-Game';
- cards.style.display='none';practiceArea.style.display='block';practiceBtn.textContent='📚 Learn Words';
- practiceArea.innerHTML=`<div style="text-align:center"><div style="font-size:4rem">🦊🌟🎈</div><h2 style="font:700 2rem Fredoka;margin:8px">Ready, Little Explorer?</h2><p style="color:#777;font-weight:600">Play, collect stars and learn new words!</p></div>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px">
- <button class="mission" data-mode="mix"><span style="font-size:2.8rem">🗺️</span><b>Word Adventure</b><small>Pick the right answer</small><span class="missionTag">⭐ 10 questions</span></button>
- <button class="mission" data-mode="emoji"><span style="font-size:2.8rem">🧩</span><b>Emoji Match</b><small>Match pictures and words</small><span class="missionTag">⭐ Picture game</span></button>
- <button class="mission" data-mode="listen"><span style="font-size:2.8rem">🎧</span><b>Listen & Pick</b><small>Listen, then choose</small><span class="missionTag">⭐ Listening game</span></button>
- </div><p style="text-align:center;margin:18px 0 0;color:#8b93a5">🌈 Every correct answer earns a star!</p>`;
- document.querySelectorAll('.mission').forEach(b=>b.onclick=()=>beginMission(b.dataset.mode));
-}
-function beginMission(mode){gameMode=mode;let pool=shuffle(data[selected]||[]);quizItems=pool.slice(0,Math.min(10,pool.length));quizIndex=0;quizScore=0;practiceMode=true;render();}
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[ch]);
+    }
+    function safeArg(value) { return encodeURIComponent(String(value ?? '')); }
+    function decodeArg(value) {
+        try { return decodeURIComponent(value); } catch { return value; }
+    }
 
-function drawQuiz(){
- if(!quizItems.length){practiceArea.innerHTML='<p>There are no questions in this topic yet.</p>';return;}
- if(quizIndex>=quizItems.length){totalXP+=quizScore*10;document.getElementById('xpValue').textContent=totalXP;localStorage.setItem('kidsWorldXP',String(totalXP));practiceArea.innerHTML=`<div style="text-align:center"><div style="font-size:3rem">🏆</div><h2 style="font:700 1.7rem Fredoka">Lesson complete!</h2><p>You scored <strong>${quizScore} / ${quizItems.length}</strong>.</p><p style="color:#58a700;font-weight:800;font-size:1.2rem">💎 +${quizScore*10} XP earned!</p><button id="againBtn" style="border:0;border-radius:12px;padding:12px 18px;background:#2589f5;color:white;font:700 1rem Poppins;cursor:pointer">🔁 Play Again</button></div>`;document.getElementById('againBtn').onclick=startQuiz;return;}
- const item=quizItems[quizIndex];let correct,prompt,answers,visual='';
- const pool=data[selected]||[];const emojiFor=x=>x.emoji||'🌟';
- if(selected==='alphabet'){
-   correct=item.en;prompt='Which letter starts this word?';
-   visual=`<div style="font-size:3.8rem;text-align:center;margin:8px">${emojiFor(item)}</div><div style="text-align:center;font:700 1.7rem Fredoka">${item.word}</div>`;
-   if(gameMode==='listen')speak(item.en+' '+item.word);
-   answers=[correct,...shuffle(pool.filter(x=>x.en!==correct).map(x=>x.en)).slice(0,3)];
- }else if(gameMode==='emoji'){
-   correct=item.en;prompt='🧩 Which word matches this picture?';
-   visual=`<div style="font-size:5rem;text-align:center;margin:10px">${selected==='numbers'?`<span style="display:inline-flex;background:#2589f5;color:white;border-radius:16px;padding:12px 25px">${item.number}</span>`:emojiFor(item)}</div>`;
-   answers=[correct,...shuffle(pool.filter(x=>x.en!==correct).map(x=>x.en)).slice(0,3)];
- }else if(gameMode==='listen'){
-   correct=item.en;prompt='🎧 Listen carefully! Which word did you hear?';
-   visual=`<div style="text-align:center;margin:12px"><button id="listenAgain" style="font-size:2.5rem;border:0;background:#e5f8d7;border-radius:50%;width:90px;height:90px;cursor:pointer;box-shadow:0 4px 0 #b8e994">🔊</button><p style="font-weight:700;color:#58a700">Tap to listen again</p></div>`;
-   answers=[correct,...shuffle(pool.filter(x=>x.en!==correct).map(x=>x.en)).slice(0,3)];
- }else{
-   correct=item.en;prompt='🌟 Choose the English word for: '+item.tr;
-   visual=`<div style="font-size:3.6rem;text-align:center;margin:8px">${selected==='numbers'?`<span style="display:inline-flex;background:#2589f5;color:white;border-radius:16px;padding:10px 24px">${item.number}</span>`:emojiFor(item)}</div>`;
-   answers=[correct,...shuffle(pool.filter(x=>x.en!==correct).map(x=>x.en)).slice(0,3)];
- }
- answers=shuffle(answers);
- const progress=Math.round(quizIndex/quizItems.length*100);
- practiceArea.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:15px"><button id="quitGame" title="Back" style="border:0;background:#f1f1f1;border-radius:12px;padding:8px 12px;font-size:1.2rem;cursor:pointer">✕</button><div style="flex:1;height:14px;background:#eee;border-radius:99px;overflow:hidden"><div style="width:${progress}%;height:100%;background:linear-gradient(90deg,#58cc02,#a5e86e);border-radius:99px"></div></div><span style="font-weight:800;color:#58a700">⭐ ${quizScore}</span><span style="font-weight:800;color:#e65b75">❤️ ${Math.max(0,5-(quizIndex-quizScore))}</span></div><div style="text-align:center;color:#999;font-weight:800;font-size:.8rem;letter-spacing:1px">LEVEL ${quizIndex+1} / ${quizItems.length}</div><h2 style="font:700 1.5rem Fredoka;text-align:center;margin:12px 0">${prompt}</h2>${visual}<div id="answerOptions" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px">${answers.map((a,i)=>`<button class="quizAnswer" data-answer="${a.replace(/"/g,'&quot;')}" style="padding:15px 10px;border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:18px;background:#fff;color:#3c3c3c;font:700 1.1rem Fredoka;cursor:pointer;min-height:65px">${['🟦','🟨','🟪','🟩'][i]} ${a}</button>`).join('')}</div><p id="quizFeedback" style="font-weight:800;text-align:center;min-height:30px;margin:16px 0 8px;font-size:1.05rem"></p><button id="nextQuestion" disabled style="display:block;margin:0 auto;border:0;border-radius:14px;padding:13px 28px;background:#58cc02;color:white;font:800 1rem Poppins;cursor:pointer;opacity:.45;box-shadow:0 4px 0 #46a302">Continue ➜</button>`;
- document.getElementById('quitGame').onclick=startQuiz;
- if(gameMode==='listen')document.getElementById('listenAgain').onclick=()=>speak(item.en);
+    const defaultWords = [
+        {
+            word: "determinant",
+            pos: "İsim (Noun)",
+            meaning: "Belirleyici, etken, faktör",
+            synonyms: ["factor", "decisive element", "cause", "driver"],
+            antonyms: ["insignificant detail", "minor factor"],
+            exampleEn: "Genetics is a key determinant of overall physical and mental health.",
+            exampleTr: "Genetik, genel fiziksel ve ruhsal sağlığın temel bir belirleyicisidir."
+        },
+        {
+            word: "forefront",
+            pos: "İsim (Noun)",
+            meaning: "Ön plan, en ön saf, odak noktası",
+            synonyms: ["vanguard", "lead", "frontline", "spotlight"],
+            antonyms: ["background", "rear", "periphery"],
+            exampleEn: "She has been at the forefront of modern medical research for decades.",
+            exampleTr: "O, onlarca yıldır modern tıbbi araştırmaların en ön safında yer almaktadır."
+        },
+        {
+            word: "diminish",
+            pos: "Fiil (Verb)",
+            meaning: "Azalmak, eksilmek, küçültmek",
+            synonyms: ["decrease", "reduce", "lessen", "decline"],
+            antonyms: ["increase", "expand", "grow", "amplify"],
+            exampleEn: "With proper rest and treatment, the chronic pain will gradually diminish.",
+            exampleTr: "Uygun dinlenme ve tedavi ile kronik ağrı giderek azalacaktır."
+        },
+        {
+            word: "apparent",
+            pos: "Sıfat (Adjective)",
+            meaning: "Açık, belirgin, görünürdeki",
+            synonyms: ["obvious", "clear", "evident", "noticeable"],
+            antonyms: ["hidden", "obscure", "unclear", "vague"],
+            exampleEn: "Her anxiety was immediately apparent to everyone in the room.",
+            exampleTr: "Endişesi odadaki herkes tarafından hemen fark edilecek kadar belirgindi."
+        },
+        {
+            word: "disturbance",
+            pos: "İsim (Noun)",
+            meaning: "Rahatsızlık, bozukluk, kargaşa, huzursuzluk",
+            synonyms: ["disruption", "disorder", "upset", "turmoil"],
+            antonyms: ["calm", "order", "harmony", "stability"],
+            exampleEn: "Frequent sleep disturbance can negatively affect daily mood and focus.",
+            exampleTr: "Sık yaşanan uyku bozukluğu, günlük ruh halini ve odaklanmayı olumsuz etkileyebilir."
+        },
+        {
+            word: "simultaneously",
+            pos: "Zarf (Adverb)",
+            meaning: "Eş zamanlı olarak, aynı anda",
+            synonyms: ["concurrently", "at once", "together"],
+            antonyms: ["separately", "sequentially", "individually"],
+            exampleEn: "The two psychological symptoms appeared almost simultaneously.",
+            exampleTr: "İki psikolojik belirti neredeyse eş zamanlı olarak ortaya çıktı."
+        },
+        {
+            word: "counterpart",
+            pos: "İsim (Noun)",
+            meaning: "Karşılık, muadil, eş değer, mevkidaş",
+            synonyms: ["equivalent", "peer", "match", "parallel"],
+            antonyms: ["opposite", "contrast", "reverse"],
+            exampleEn: "The minister met with his European counterpart to discuss health policies.",
+            exampleTr: "Bakan, sağlık politikalarını görüşmek üzere Avrupalı mevkidaşıyla bir araya geldi."
+        },
+        {
+            word: "complaint",
+            pos: "İsim (Noun)",
+            meaning: "Şikayet, yakınma, (tıpta) rahatsızlık",
+            synonyms: ["grievance", "ailment", "criticism", "disorder"],
+            antonyms: ["praise", "compliment", "approval"],
+            exampleEn: "Chronic fatigue is a very common complaint among stressed patients.",
+            exampleTr: "Kronik yorgunluk, stresli hastalar arasında çok yaygın bir şikayettir."
+        },
+        {
+            word: "stem from",
+            pos: "Öbek Fiil (Phrasal Verb)",
+            meaning: "Kaynaklanmak, -den ileri gelmek",
+            synonyms: ["originate from", "arise from", "result from"],
+            antonyms: ["lead to", "cause", "bring about"],
+            exampleEn: "Many physical complaints actually stem from unresolved emotional stress.",
+            exampleTr: "Birçok fiziksel şikayet aslında çözülmemiş duygusal stresten kaynaklanır."
+        },
+        {
+            word: "symptom",
+            pos: "İsim (Noun)",
+            meaning: "Belirti, semptom, emare",
+            synonyms: ["sign", "indication", "manifestation"],
+            antonyms: ["cause", "root", "origin"],
+            exampleEn: "Muscular tension can be an early symptom of psychological strain.",
+            exampleTr: "Kas gerginliği, psikolojik zorlanmanın erken bir belirtisi olabilir."
+        },
+        {
+            word: "sign",
+            pos: "İsim (Noun)",
+            meaning: "İşaret, belirti, bulgu",
+            synonyms: ["symptom", "indicator", "clue", "signal"],
+            antonyms: ["concealment", "disguise"],
+            exampleEn: "Persistent exhaustion is often a clear sign of burnout.",
+            exampleTr: "Sürekli bitkinlik genellikle tükenmişliğin açık bir işaretidir."
+        }
+    ];
 
- let answered=false;
- document.querySelectorAll('.quizAnswer').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;let right=btn.dataset.answer===correct; if(right){quizScore++;btn.style.background='#e5f8d7';btn.style.borderColor='#58cc02';btn.style.transform='scale(1.03)';document.getElementById('quizFeedback').textContent=['🎉 Amazing!','🌟 Super!','🦄 Fantastic!','👏 Great job!'][Math.floor(Math.random()*4)];document.getElementById('quizFeedback').style.color='#16834f';}else{btn.style.background='#ffe0e8';btn.style.borderColor='#e45b79';document.getElementById('quizFeedback').textContent='💛 Good try! The answer is: '+correct;document.getElementById('quizFeedback').style.color='#c13d5a';document.querySelectorAll('.quizAnswer').forEach(b=>{if(b.dataset.answer===correct){b.style.background='#e5f8d7';b.style.borderColor='#58cc02';}});}document.querySelectorAll('.quizAnswer').forEach(b=>b.disabled=true);let next=document.getElementById('nextQuestion');next.disabled=false;next.style.opacity='1';});
- document.getElementById('nextQuestion').onclick=()=>{quizIndex++;drawQuiz();};
-}
-practiceBtn.onclick=()=>{if(practiceMode){practiceMode=false;render();}else{startQuiz();}};
-search.addEventListener('input',render);render();
-window.addEventListener('load',()=>{let u=new SpeechSynthesisUtterance("Welcome! Let's start!");u.lang='en-US';u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u);});
-</script></body></html>
+    const photoAddedWords = [
+        {
+                "word": "cash-dispensing",
+                "pos": "Sıfat (Adjective)",
+                "meaning": "Nakit para veren / nakit dağıtan",
+                "synonyms": [
+                        "cash-providing",
+                        "money-dispensing"
+                ],
+                "antonyms": [],
+                "exampleEn": "The bank installed a cash-dispensing machine outside the branch.",
+                "exampleTr": "Banka, şubenin dışına nakit para veren bir makine kurdu."
+        },
+        {
+                "word": "reap",
+                "pos": "Fiil (Verb)",
+                "meaning": "Biçmek; (sonuç/yarar) elde etmek",
+                "synonyms": [
+                        "harvest",
+                        "gain",
+                        "obtain"
+                ],
+                "antonyms": [
+                        "sow",
+                        "plant"
+                ],
+                "exampleEn": "Students who study regularly reap the benefits of their hard work.",
+                "exampleTr": "Düzenli çalışan öğrenciler emeklerinin karşılığını alırlar."
+        },
+        {
+                "word": "substantial",
+                "pos": "Sıfat (Adjective)",
+                "meaning": "Önemli ölçüde, kayda değer; büyük, esaslı",
+                "synonyms": [
+                        "considerable",
+                        "significant",
+                        "large"
+                ],
+                "antonyms": [
+                        "insignificant",
+                        "minor"
+                ],
+                "exampleEn": "The new system requires a substantial investment.",
+                "exampleTr": "Yeni sistem önemli ölçüde yatırım gerektiriyor."
+        },
+        {
+                "word": "convenient",
+                "pos": "Sıfat (Adjective)",
+                "meaning": "Uygun, elverişli, kullanışlı",
+                "synonyms": [
+                        "practical",
+                        "handy",
+                        "suitable"
+                ],
+                "antonyms": [
+                        "inconvenient",
+                        "unsuitable"
+                ],
+                "exampleEn": "Online banking is a convenient way to pay bills.",
+                "exampleTr": "İnternet bankacılığı faturaları ödemek için kullanışlı bir yöntemdir."
+        },
+        {
+                "word": "imposter",
+                "pos": "İsim (Noun)",
+                "meaning": "Sahtekâr; başkasıymış gibi davranan kişi",
+                "synonyms": [
+                        "fraud",
+                        "pretender",
+                        "deceiver"
+                ],
+                "antonyms": [
+                        "genuine person"
+                ],
+                "exampleEn": "The imposter used a false identity to deceive the staff.",
+                "exampleTr": "Sahtekâr, çalışanları kandırmak için sahte bir kimlik kullandı."
+        },
+        {
+                "word": "forgery",
+                "pos": "İsim (Noun)",
+                "meaning": "Sahtecilik; sahte belge veya imza",
+                "synonyms": [
+                        "counterfeiting",
+                        "falsification",
+                        "fraud"
+                ],
+                "antonyms": [
+                        "authenticity",
+                        "genuineness"
+                ],
+                "exampleEn": "The signature on the document was identified as a forgery.",
+                "exampleTr": "Belgedeki imzanın sahte olduğu tespit edildi."
+        },
+        {
+                "word": "advocate",
+                "pos": "İsim / Fiil (Noun / Verb)",
+                "meaning": "Savunucu, destekçi; savunmak, desteklemek",
+                "synonyms": [
+                        "supporter",
+                        "promoter",
+                        "defend",
+                        "support"
+                ],
+                "antonyms": [
+                        "opponent",
+                        "critic"
+                ],
+                "exampleEn": "Many doctors advocate regular exercise for better health.",
+                "exampleTr": "Birçok doktor daha iyi sağlık için düzenli egzersizi savunur."
+        },
+        {
+                "word": "sufficiently",
+                "pos": "Zarf (Adverb)",
+                "meaning": "Yeterince, kâfi derecede",
+                "synonyms": [
+                        "adequately",
+                        "enough",
+                        "satisfactorily"
+                ],
+                "antonyms": [
+                        "insufficiently",
+                        "inadequately"
+                ],
+                "exampleEn": "Make sure the room is sufficiently ventilated.",
+                "exampleTr": "Odanın yeterince havalandırıldığından emin olun."
+        },
+        {
+                "word": "convenience",
+                "pos": "İsim (Noun)",
+                "meaning": "Kolaylık, rahatlık, elverişlilik",
+                "synonyms": [
+                        "ease",
+                        "comfort",
+                        "practicality"
+                ],
+                "antonyms": [
+                        "inconvenience",
+                        "difficulty"
+                ],
+                "exampleEn": "For your convenience, the library stays open late on Fridays.",
+                "exampleTr": "Kolaylığınız için kütüphane cuma günleri geç saate kadar açık kalır."
+        }
+];
+
+    const STORAGE_WORDS_KEY = 'akilliKelimeStudioV2';
+    const STORAGE_PROGRESS_KEY = 'akilliKelimeProgressV1';
+    const MASTERY_THRESHOLD = 3; // Üst üste 3 doğru cevapta "Öğrenildi" sayılır
+    const DAILY_QUESTION_LIMIT = 20;
+
+    // Yeni gün eklemek için bu diziye yeni bir nesne ekleyin.
+    // wordKeys boşsa o gün tüm kelimeler kullanılır.
+    // Belirli kelimeler için wordKeys: ["kelime1", "kelime2"] yazın.
+    const studyDays = [
+        { id: "day-1", title: "1. Gün", description: "Birinci gün kelime çalışması", wordKeys: [] }
+        // Örnek: { id: "day-2", title: "2. Gün", description: "İkinci gün", wordKeys: ["new word"] }
+    ];
+
+    function readStoredJSON(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+        catch (error) { console.warn('Kayıtlı veri okunamadı:', key, error); return fallback; }
+    }
+    let words = readStoredJSON(STORAGE_WORDS_KEY, defaultWords);
+    if (!Array.isArray(words)) words = defaultWords.map(w => ({...w}));
+    // progressMap yapısı: { "determinant": { correct: 2, wrong: 0, streak: 2, mastered: false }, ... }
+    let progressData = readStoredJSON(STORAGE_PROGRESS_KEY, {
+        words: {},
+        totalAnswered: 0,
+        totalCorrect: 0
+    });
+
+    if (!progressData || typeof progressData !== 'object') progressData = { words: {}, totalAnswered: 0, totalCorrect: 0 };
+    if (!progressData.words || typeof progressData.words !== 'object') progressData.words = {};
+    if (!progressData.days || typeof progressData.days !== 'object') progressData.days = {};
+    progressData.totalAnswered = Number(progressData.totalAnswered) || 0;
+    progressData.totalCorrect = Number(progressData.totalCorrect) || 0;
+    words = words.filter(w => w && typeof w.word === 'string' && typeof w.meaning === 'string')
+        .map(w => ({...w, synonyms: Array.isArray(w.synonyms) ? w.synonyms : [],
+            antonyms: Array.isArray(w.antonyms) ? w.antonyms : [], pos: w.pos || '',
+            exampleEn: w.exampleEn || '', exampleTr: w.exampleTr || ''}));
+
+
+    // Fotoğraftan eklenen yeni kelimeler: mevcut kayıtlar korunur, yalnızca eksikler eklenir.
+    const existingWordKeys = new Set(words.map(w => w.word.toLocaleLowerCase('en')));
+    let photoWordsWereAdded = false;
+    photoAddedWords.forEach(item => {
+        if (!existingWordKeys.has(item.word.toLocaleLowerCase('en'))) {
+            words.push({...item});
+            existingWordKeys.add(item.word.toLocaleLowerCase('en'));
+            photoWordsWereAdded = true;
+        }
+    });
+    if (photoWordsWereAdded) {
+        try { localStorage.setItem(STORAGE_WORDS_KEY, JSON.stringify(words)); }
+        catch (error) { console.warn('Yeni kelimeler kaydedilemedi:', error); }
+    }
+
+    let currentCardFilter = 'all';
+    let currentTestMode = 'meaning';
+    let sessionScore = 0;
+    let sessionQuestions = 0;
+    let currentDayId = studyDays[0].id;
+    let testTransitionTimer = null;
+
+    function clearTestTransition() {
+        if (testTransitionTimer !== null) {
+            clearTimeout(testTransitionTimer);
+            testTransitionTimer = null;
+        }
+    }
+    function scheduleTestTransition(callback, delay = 450) {
+        clearTestTransition();
+        testTransitionTimer = setTimeout(() => {
+            testTransitionTimer = null;
+            callback();
+        }, delay);
+    }
+
+    function getCurrentDay() {
+        return studyDays.find(day => day.id === currentDayId) || studyDays[0];
+    }
+    function getCurrentDayWords() {
+        const day = getCurrentDay();
+        if (!day.wordKeys || day.wordKeys.length === 0) return words;
+        const keys = new Set(day.wordKeys.map(key => String(key).toLowerCase().trim()));
+        return words.filter(word => keys.has(word.word.toLowerCase().trim()));
+    }
+    function getDayProgress(dayId = currentDayId) {
+        if (!progressData.days) progressData.days = {};
+        if (!progressData.days[dayId]) progressData.days[dayId] = { answered: 0, correct: 0 };
+        const item = progressData.days[dayId];
+        item.answered = Math.max(0, Number(item.answered) || 0);
+        item.correct = Math.max(0, Number(item.correct) || 0);
+        return item;
+    }
+    function renderDayPanel() {
+        const select = document.getElementById('daySelect');
+        if (select) {
+            select.innerHTML = studyDays.map(day =>
+                `<option value="${escapeHTML(day.id)}">${escapeHTML(day.title)}</option>`
+            ).join('');
+            select.value = currentDayId;
+        }
+        const day = getCurrentDay();
+        const progress = getDayProgress();
+        const answered = Math.min(progress.answered, DAILY_QUESTION_LIMIT);
+        const percent = Math.round(answered / DAILY_QUESTION_LIMIT * 100);
+        document.getElementById('dayProgressLabel').textContent = `${day.title} • ${answered} / ${DAILY_QUESTION_LIMIT} soru`;
+        document.getElementById('dayProgressPercent').textContent = `${percent}%`;
+        document.getElementById('dayProgressFill').style.width = `${percent}%`;
+    }
+    function changeStudyDay(dayId) {
+        if (!studyDays.some(day => day.id === dayId)) return;
+        clearTestTransition();
+        currentDayId = dayId;
+        sessionScore = 0;
+        sessionQuestions = 0;
+        renderDayPanel();
+        startTest();
+    }
+    function restartCurrentDay() {
+        if (!confirm(`${getCurrentDay().title} ilerlemesini sıfırlayıp 20 soruyu yeniden çözmek istiyor musunuz?`)) return;
+        progressData.days[currentDayId] = { answered: 0, correct: 0 };
+        sessionScore = 0;
+        sessionQuestions = 0;
+        saveAll();
+        renderDayPanel();
+        startTest();
+    }
+    function dayLimitReached() {
+        return getDayProgress().answered >= DAILY_QUESTION_LIMIT;
+    }
+    function showDayComplete() {
+        const progress = getDayProgress();
+        const percent = progress.answered ? Math.round(progress.correct / progress.answered * 100) : 0;
+        document.getElementById('quizArea').innerHTML = `
+            <div class="day-complete">
+                <div style="font-size:2.5rem;">🏆</div>
+                <h3>${escapeHTML(getCurrentDay().title)} tamamlandı!</h3>
+                <p>20 soruluk günlük çalışmanı bitirdin.<br>Doğru cevap: <strong>${progress.correct}</strong> / 20 • Başarı: <strong>${percent}%</strong></p>
+                <button class="day-restart" onclick="restartCurrentDay()">↻ Bu günü yeniden çöz</button>
+            </div>`;
+    }
+
+    function getWordStat(wordText) {
+        const key = wordText.toLowerCase().trim();
+        if (!progressData.words[key]) {
+            progressData.words[key] = { correct: 0, wrong: 0, streak: 0, mastered: false };
+        }
+        return progressData.words[key];
+    }
+
+    function saveAll() {
+        try {
+            localStorage.setItem(STORAGE_WORDS_KEY, JSON.stringify(words));
+            localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progressData));
+        } catch (error) {
+            alert('Tarayıcı hafızasına kaydedilemedi. Depolama alanını kontrol edin.');
+            console.error(error);
+        }
+        updateDashboard();
+        renderCards();
+        if (document.getElementById('daySelect')) renderDayPanel();
+    }
+
+    function recordTestResult(wordText, isCorrect) {
+        const stat = getWordStat(wordText);
+        progressData.totalAnswered = (progressData.totalAnswered || 0) + 1;
+        const dayProgress = getDayProgress();
+        dayProgress.answered = Math.min(DAILY_QUESTION_LIMIT, dayProgress.answered + 1);
+
+        if (isCorrect) {
+            dayProgress.correct += 1;
+            progressData.totalCorrect = (progressData.totalCorrect || 0) + 1;
+            stat.correct += 1;
+            stat.streak += 1;
+            if (stat.streak >= MASTERY_THRESHOLD) {
+                stat.mastered = true;
+            }
+        } else {
+            stat.wrong += 1;
+            stat.streak = 0;
+            stat.mastered = false;
+        }
+        saveAll();
+    }
+
+    function toggleManualMastered(wordText) {
+        const stat = getWordStat(wordText);
+        stat.mastered = !stat.mastered;
+        if (stat.mastered && stat.streak < MASTERY_THRESHOLD) {
+            stat.streak = MASTERY_THRESHOLD;
+        } else if (!stat.mastered) {
+            stat.streak = 0;
+        }
+        saveAll();
+    }
+
+    function updateDashboard() {
+        const total = words.length;
+        let masteredCount = 0;
+        let learningCount = 0;
+
+        words.forEach(w => {
+            const st = getWordStat(w.word);
+            if (st.mastered) {
+                masteredCount++;
+            } else {
+                learningCount++;
+            }
+        });
+
+        const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+        const acc = progressData.totalAnswered > 0
+            ? Math.round((progressData.totalCorrect / progressData.totalAnswered) * 100)
+            : 0;
+
+        document.getElementById('wordCount').innerText = total;
+        document.getElementById('statTotal').innerText = total;
+        document.getElementById('statMastered').innerText = masteredCount;
+        document.getElementById('statLearning').innerText = learningCount;
+        document.getElementById('progressPercent').innerText = pct;
+        document.getElementById('statAccuracy').innerText = acc;
+        document.getElementById('progressBarFill').style.width = pct + '%';
+    }
+
+    // Tam Yedek Dışa Aktarma (Kelimeler + İlerleme)
+    function exportWords() {
+        const backupPayload = {
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            words: words,
+            progress: progressData
+        };
+        const dataStr = JSON.stringify(backupPayload, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `kelime_ve_ilerleme_yedek_${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // Yedek İçe Aktarma (Hem eski dizi formatını hem yeni tam yedek formatını destekler)
+    function importWords(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                let importedWords = [];
+                let importedProgress = null;
+
+                if (Array.isArray(parsed)) {
+                    importedWords = parsed;
+                } else if (parsed && Array.isArray(parsed.words)) {
+                    importedWords = parsed.words;
+                    importedProgress = parsed.progress || null;
+                }
+
+                importedWords = importedWords.filter(item => item && typeof item.word === 'string' && item.word.trim() &&
+                    typeof item.meaning === 'string' && item.meaning.trim()).map(item => ({
+                    word: item.word.trim(), pos: item.pos || '', meaning: item.meaning.trim(),
+                    synonyms: Array.isArray(item.synonyms) ? item.synonyms : [],
+                    antonyms: Array.isArray(item.antonyms) ? item.antonyms : [],
+                    exampleEn: item.exampleEn || '', exampleTr: item.exampleTr || ''
+                }));
+                if (importedWords.length === 0) {
+                    alert("Geçersiz yedek dosyası! Lütfen uygulamadan dışa aktarılan bir .json dosyası seçin.");
+                    return;
+                }
+
+                const mergeMode = confirm(
+                    `Dosyada ${importedWords.length} kelime bulundu.\n\n` +
+                    `"Tamam" derseniz mevcut listenizin üzerine EKLENİR (ilerleme verileri korunur).\n` +
+                    `"İptal" derseniz mevcut listeniz silinip yerine bu yedek YÜKLENİR.`
+                );
+
+                if (mergeMode) {
+                    const map = new Map(words.map(w => [w.word.toLowerCase().trim(), w]));
+                    importedWords.forEach(item => {
+                        map.set(item.word.toLowerCase().trim(), {
+                            word: item.word,
+                            pos: item.pos || "",
+                            meaning: item.meaning,
+                            synonyms: Array.isArray(item.synonyms) ? item.synonyms : [],
+                            antonyms: Array.isArray(item.antonyms) ? item.antonyms : [],
+                            exampleEn: item.exampleEn || "",
+                            exampleTr: item.exampleTr || ""
+                        });
+                    });
+                    words = Array.from(map.values());
+                    if (importedProgress && importedProgress.words) {
+                        Object.assign(progressData.words, importedProgress.words);
+                    }
+                } else {
+                    words = importedWords;
+                    if (importedProgress && typeof importedProgress === 'object') {
+                        progressData = {
+                            words: importedProgress.words && typeof importedProgress.words === 'object' ? importedProgress.words : {},
+                            totalAnswered: Number(importedProgress.totalAnswered) || 0,
+                            totalCorrect: Number(importedProgress.totalCorrect) || 0
+                        };
+                    } else {
+                        progressData = { words: {}, totalAnswered: 0, totalCorrect: 0 };
+                    }
+                }
+
+                saveAll();
+                alert(`Yedek başarıyla yüklendi! Toplam kelime sayısı: ${words.length}`);
+            } catch (err) {
+                alert("Dosya okunurken bir hata oluştu. Lütfen geçerli bir JSON dosyası seçin.");
+            }
+            event.target.value = "";
+        };
+        reader.readAsText(file);
+    }
+
+    function speakWord(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+    }
+
+    function switchTab(tabId, btnEl) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btnEl.classList.add('active');
+        if (tabId === 'test') startTest();
+    }
+
+    function setCardFilter(filterType, btnEl) {
+        currentCardFilter = filterType;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        renderCards();
+    }
+
+    function renderCards() {
+        const grid = document.getElementById('wordGrid');
+        const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+        grid.innerHTML = '';
+
+        const filtered = words.filter(w => {
+            const st = getWordStat(w.word);
+            if (currentCardFilter === 'mastered' && !st.mastered) return false;
+            if (currentCardFilter === 'learning' && st.mastered) return false;
+
+            if (!query) return true;
+            return (
+                w.word.toLowerCase().includes(query) ||
+                w.meaning.toLowerCase().includes(query) ||
+                w.synonyms.some(s => s.toLowerCase().includes(query))
+            );
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Bu filtreye uygun kelime bulunamadı.</p>`;
+            return;
+        }
+
+        filtered.forEach((item) => {
+            const realIndex = words.indexOf(item);
+            const st = getWordStat(item.word);
+            const synHTML = item.synonyms.map(s => `<span class="chip chip-syn">${escapeHTML(s)}</span>`).join('');
+            const antHTML = item.antonyms.map(a => `<span class="chip chip-ant">${escapeHTML(a)}</span>`).join('');
+
+            const statusLabel = st.mastered
+                ? `✅ Öğrenildi (Seri: ${st.streak} doğru)`
+                : (st.correct > 0 || st.wrong > 0
+                    ? `⏳ Çalışılıyor (Doğru: ${st.correct} • Yanlış: ${st.wrong} • Seri: ${st.streak}/${MASTERY_THRESHOLD})`
+                    : `🆕 Yeni Kelime (0/${MASTERY_THRESHOLD} doğru)`);
+
+            const card = document.createElement('div');
+            card.className = `word-card ${st.mastered ? 'is-mastered' : ''}`;
+            card.innerHTML = `
+                <div>
+                    <div class="card-top">
+                        <div class="word-title-group">
+                            <span class="word-title">${escapeHTML(item.word)}</span>
+                            <span class="word-pos">${escapeHTML(item.pos || '')}</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="icon-btn ${st.mastered ? 'mastered-active' : ''}" onclick="toggleManualMastered(decodeArg('${safeArg(item.word)}'))" title="${st.mastered ? 'Öğrenildi İşaretini Kaldır' : 'Öğrenildi Olarak İşaretle'}">✓</button>
+                            <button class="icon-btn" onclick="speakWord(decodeArg('${safeArg(item.word)}'))" title="Telaffuzu Dinle">🔊</button>
+                            <button class="icon-btn del" onclick="deleteWord(${realIndex})" title="Sil">🗑️</button>
+                        </div>
+                    </div>
+                    <div class="card-progress-line ${st.mastered ? 'mastered' : (st.correct > 0 ? 'learning' : '')}">
+                        <span>${statusLabel}</span>
+                    </div>
+                    <div class="word-meaning">${escapeHTML(item.meaning)}</div>
+                    <div class="meta-row">
+                        <span class="meta-label">Eş Anlamlılar (Synonyms)</span>
+                        <div class="chips">${synHTML || '<span style="color:#94a3b8;font-size:0.85rem;">-</span>'}</div>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Zıt Anlamlılar (Antonyms)</span>
+                        <div class="chips">${antHTML || '<span style="color:#94a3b8;font-size:0.85rem;">-</span>'}</div>
+                    </div>
+                </div>
+                ${item.exampleEn ? `
+                <div class="example-box">
+                    <div class="example-en">"${escapeHTML(item.exampleEn)}"</div>
+                    ${item.exampleTr ? `<div class="example-tr">${escapeHTML(item.exampleTr)}</div>` : ''}
+                </div>` : ''}
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function deleteWord(index) {
+        if (words.length <= 4) {
+            alert("Testlerin çalışabilmesi için listede en az 4 kelime bulunmalıdır.");
+            return;
+        }
+        if (confirm(`"${words[index].word}" kelimesini silmek istiyor musunuz?`)) {
+            words.splice(index, 1);
+            saveAll();
+        }
+    }
+
+    function resetProgressOnly() {
+        if (confirm("Tüm kelimeleriniz korunacak, sadece öğrenme ve test ilerleme puanlarınız sıfırlanacak. Onaylıyor musunuz?")) {
+            progressData = { words: {}, totalAnswered: 0, totalCorrect: 0 };
+            sessionScore = 0;
+            sessionQuestions = 0;
+            saveAll();
+            alert("İlerleme verileri sıfırlandı.");
+        }
+    }
+
+    function resetToDefault() {
+        if (confirm("Kelime listesi başlangıç ayarlarına döndürülecek ve ilerleme sıfırlanacak. Onaylıyor musunuz?")) {
+            words = JSON.parse(JSON.stringify(defaultWords));
+            photoAddedWords.forEach(item => { if (!words.some(w => w.word.toLocaleLowerCase('en') === item.word.toLocaleLowerCase('en'))) words.push({...item}); });
+            progressData = { words: {}, totalAnswered: 0, totalCorrect: 0 };
+            saveAll();
+            alert("Uygulama başlangıç ayarlarına sıfırlandı.");
+        }
+    }
+
+    document.getElementById('addWordForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newWord = {
+            word: document.getElementById('inWord').value.trim(),
+            pos: document.getElementById('inPos').value,
+            meaning: document.getElementById('inMeaning').value.trim(),
+            synonyms: document.getElementById('inSynonyms').value.split(',').map(s => s.trim()).filter(Boolean),
+            antonyms: document.getElementById('inAntonyms').value.split(',').map(a => a.trim()).filter(Boolean),
+            exampleEn: document.getElementById('inExampleEn').value.trim(),
+            exampleTr: document.getElementById('inExampleTr').value.trim()
+        };
+        words.unshift(newWord);
+        saveAll();
+        this.reset();
+        alert(`"${newWord.word}" listeye eklendi!`);
+    });
+
+    // Akıllı Kelime Seçimi (Henüz öğrenilmemişlere öncelik verir)
+    function pickTargetWord(pool) {
+        const prioritize = document.getElementById('prioritizeUnlearned')?.checked;
+        if (prioritize) {
+            const unlearned = pool.filter(w => !getWordStat(w.word).mastered);
+            if (unlearned.length > 0) {
+                return unlearned[Math.floor(Math.random() * unlearned.length)];
+            }
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function setTestMode(mode, btnEl) {
+        clearTestTransition();
+        currentTestMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        startTest();
+    }
+
+    function startTest() {
+        if (dayLimitReached()) { showDayComplete(); return; }
+        if (getCurrentDayWords().length < 4) {
+            document.getElementById('quizArea').innerHTML = '<p style="text-align:center;">Bu gün için test oluşturmak üzere en az 4 kelime ekleyin.</p>';
+            return;
+        }
+        if (currentTestMode === 'meaning' || currentTestMode === 'synonym') {
+            renderMultipleChoice(currentTestMode);
+        } else if (currentTestMode === 'cloze') {
+            renderClozeTest();
+        } else {
+            renderMatchingGame();
+        }
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function renderClozeTest() {
+        if (dayLimitReached()) { showDayComplete(); return; }
+        const quizArea = document.getElementById('quizArea');
+        const dayWords = getCurrentDayWords();
+        const pool = dayWords.filter(w => {
+            if (!w.exampleEn) return false;
+            const regex = new RegExp(`\\b${escapeRegex(w.word)}\\b`, 'i');
+            return regex.test(w.exampleEn);
+        });
+
+        if (pool.length < 1 || dayWords.length < 4) {
+            quizArea.innerHTML = `<p style="text-align:center;">Boşluk doldurma testi için içinde hedef kelime geçen örnek cümleli kelimeler gereklidir.</p>`;
+            return;
+        }
+
+        const target = pickTargetWord(pool);
+        const correctAnswer = target.word;
+
+        const regex = new RegExp(`\\b(${escapeRegex(target.word)})\\b`, 'i');
+        const maskedSentence = target.exampleEn.replace(regex, `<span class="blank-slot">_______</span>`);
+
+        const options = [correctAnswer];
+        let safety = 0;
+        while (options.length < 4 && safety < 50) {
+            safety++;
+            const dayWords = getCurrentDayWords();
+            const randItem = dayWords[Math.floor(Math.random() * dayWords.length)];
+            if (!options.includes(randItem.word)) {
+                options.push(randItem.word);
+            }
+        }
+        options.sort(() => Math.random() - 0.5);
+
+        const letters = ['A', 'B', 'C', 'D'];
+        quizArea.innerHTML = `
+            <div class="quiz-top-bar">
+                <span>Cümlede Boşluk Doldurma</span>
+                <span class="score-pill">Oturum: ${sessionScore} / ${sessionQuestions}</span>
+            </div>
+            <div class="quiz-prompt" style="font-weight: 600;">"${maskedSentence}"</div>
+            ${target.exampleTr ? `<div class="sentence-hint">💡 İpucu (Çeviri): ${escapeHTML(target.exampleTr)}</div>` : ''}
+            <div class="options-list">
+                ${options.map((opt, idx) => `
+                    <button class="option-btn" onclick="checkClozeChoice(this, decodeArg('${safeArg(opt)}'), decodeArg('${safeArg(correctAnswer)}'), decodeArg('${safeArg(target.word)}'))">
+                        <span class="option-letter">${letters[idx]}</span>
+                        <span>${escapeHTML(opt)}</span>
+                    </button>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function checkClozeChoice(btn, selected, correct, targetWord) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+        sessionQuestions++;
+
+        const slot = document.querySelector('.blank-slot');
+        if (slot) slot.innerText = correct;
+
+        const isRight = selected === correct;
+        if (isRight) {
+            btn.classList.add('correct');
+            sessionScore++;
+        } else {
+            btn.classList.add('wrong');
+            buttons.forEach(b => {
+                if (b.querySelector('span:last-child').innerText === correct) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+
+        recordTestResult(targetWord, isRight);
+        scheduleTestTransition(() => renderClozeTest(), 450);
+    }
+
+    function renderMultipleChoice(type) {
+        if (dayLimitReached()) { showDayComplete(); return; }
+        const quizArea = document.getElementById('quizArea');
+        const dayWords = getCurrentDayWords();
+        const pool = type === 'synonym' ? dayWords.filter(w => w.synonyms && w.synonyms.length > 0) : dayWords;
+
+        if (pool.length < 4) {
+            quizArea.innerHTML = `<p style="text-align:center;">Bu test için yeterli kelime bulunmuyor.</p>`;
+            return;
+        }
+
+        const target = pickTargetWord(pool);
+        const correctAnswer = type === 'meaning'
+            ? target.meaning
+            : target.synonyms[Math.floor(Math.random() * target.synonyms.length)];
+
+        const options = [correctAnswer];
+        let safety = 0;
+        while (options.length < 4 && safety < 50) {
+            safety++;
+            const randItem = pool[Math.floor(Math.random() * pool.length)];
+            const cand = type === 'meaning'
+                ? randItem.meaning
+                : randItem.synonyms[Math.floor(Math.random() * randItem.synonyms.length)];
+            if (!options.includes(cand)) options.push(cand);
+        }
+        options.sort(() => Math.random() - 0.5);
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const questionHTML = type === 'meaning'
+            ? `<span>${escapeHTML(target.word)}</span> kelimesinin Türkçe anlamı nedir?`
+            : `<span>${escapeHTML(target.word)}</span> kelimesinin eş anlamlısı hangisidir?`;
+
+        quizArea.innerHTML = `
+            <div class="quiz-top-bar">
+                <span>${type === 'meaning' ? 'Anlam Tahmini' : 'Eş Anlamlı Bulma'}</span>
+                <span class="score-pill">Oturum: ${sessionScore} / ${sessionQuestions}</span>
+            </div>
+            <div class="quiz-prompt">${questionHTML}</div>
+            <div class="options-list">
+                ${options.map((opt, idx) => `
+                    <button class="option-btn" onclick="checkChoice(this, decodeArg('${safeArg(opt)}'), decodeArg('${safeArg(correctAnswer)}'), decodeArg('${safeArg(target.word)}'))">
+                        <span class="option-letter">${letters[idx]}</span>
+                        <span>${escapeHTML(opt)}</span>
+                    </button>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function checkChoice(btn, selected, correct, targetWord) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+        sessionQuestions++;
+
+        const isRight = selected === correct;
+        if (isRight) {
+            btn.classList.add('correct');
+            sessionScore++;
+        } else {
+            btn.classList.add('wrong');
+            buttons.forEach(b => {
+                if (b.querySelector('span:last-child').innerText === correct) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+
+        recordTestResult(targetWord, isRight);
+        scheduleTestTransition(() => renderMultipleChoice(currentTestMode), 450);
+    }
+
+    let selLeft = null;
+    let selRight = null;
+    let matchedPairs = 0;
+
+    function renderMatchingGame() {
+        if (dayLimitReached()) { showDayComplete(); return; }
+        const dayWords = getCurrentDayWords();
+        const quizArea = document.getElementById('quizArea');
+        selLeft = null;
+        selRight = null;
+        matchedPairs = 0;
+
+        const count = Math.min(5, dayWords.length);
+        const prioritize = document.getElementById('prioritizeUnlearned')?.checked;
+        let candidates = [...dayWords];
+        if (prioritize) {
+            const unlearned = candidates.filter(w => !getWordStat(w.word).mastered).sort(() => Math.random() - 0.5);
+            const learned = candidates.filter(w => getWordStat(w.word).mastered).sort(() => Math.random() - 0.5);
+            candidates = [...unlearned, ...learned];
+        } else {
+            candidates.sort(() => Math.random() - 0.5);
+        }
+
+        const subset = candidates.slice(0, count);
+        const leftCol = [...subset].sort(() => Math.random() - 0.5);
+        const rightCol = [...subset].sort(() => Math.random() - 0.5);
+
+        quizArea.innerHTML = `
+            <div class="quiz-top-bar">
+                <span>Kelime - Anlam Eşleştirme</span>
+                <span class="score-pill">Eşleşen: <span id="matchCounter">0</span> / ${count}</span>
+            </div>
+            <div class="match-grid">
+                <div class="match-col" id="colLeft">
+                    ${leftCol.map(item => `<div class="match-item" data-key="${escapeHTML(item.word)}" onclick="pickMatch(this, 'left')">${escapeHTML(item.word)}</div>`).join('')}
+                </div>
+                <div class="match-col" id="colRight">
+                    ${rightCol.map(item => `<div class="match-item" data-key="${escapeHTML(item.word)}" onclick="pickMatch(this, 'right')">${escapeHTML(item.meaning)}</div>`).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function pickMatch(el, side) {
+        if (el.classList.contains('matched')) return;
+
+        if (side === 'left') {
+            document.querySelectorAll('#colLeft .match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selLeft = el;
+        } else {
+            document.querySelectorAll('#colRight .match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selRight = el;
+        }
+
+        if (selLeft && selRight) {
+            const total = document.querySelectorAll('#colLeft .match-item').length;
+            const matchedWord = selLeft.dataset.key;
+
+            if (selLeft.dataset.key === selRight.dataset.key) {
+                selLeft.classList.remove('selected');
+                selRight.classList.remove('selected');
+                selLeft.classList.add('matched');
+                selRight.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('matchCounter').innerText = matchedPairs;
+                selLeft = null;
+                selRight = null;
+
+                recordTestResult(matchedWord, true);
+                if (dayLimitReached()) {
+                    scheduleTestTransition(showDayComplete, 150);
+                    return;
+                }
+
+                if (matchedPairs === total) {
+                    scheduleTestTransition(() => renderMatchingGame(), 450);
+                }
+            } else {
+                const a = selLeft;
+                const b = selRight;
+                a.classList.add('error');
+                b.classList.add('error');
+                selLeft = null;
+                selRight = null;
+
+                recordTestResult(matchedWord, false);
+
+                scheduleTestTransition(() => {
+                    a.classList.remove('selected', 'error');
+                    b.classList.remove('selected', 'error');
+                    if (dayLimitReached()) showDayComplete();
+                }, 300);
+            }
+        }
+    }
+
+    updateDashboard();
+    renderCards();
+    renderDayPanel();
+</script>
+</body>
+</html>
